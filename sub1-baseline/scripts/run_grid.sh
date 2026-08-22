@@ -14,6 +14,11 @@ ORACLES="qed drd2 gsk3b jnk3 celecoxib_rediscovery"
 for oracle in $ORACLES; do
   for method in $METHODS; do
     for seed in $SEEDS; do
+      summary="results/$method/$oracle/seed$seed/budget$BUDGET/summary.json"
+      if [ -s "$summary" ]; then
+        echo "[$(date +%H:%M:%S)] skip  $method $oracle seed$seed budget$BUDGET" | tee -a logs/grid.log
+        continue
+      fi
       echo "[$(date +%H:%M:%S)] start $method $oracle seed$seed budget$BUDGET" | tee -a logs/grid.log
       if .venv/bin/python -m pmo_benchmark.run \
           --methods "$method" --oracles "$oracle" \
