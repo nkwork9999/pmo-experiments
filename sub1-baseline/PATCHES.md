@@ -15,3 +15,6 @@
   `.venv/bin/python`.
 - scikit-learn is pinned to 1.2.2. Newer versions silently return 0.0 for the
   GSK3B and JNK3 oracles. `tests/test_oracle_sanity.py` guards against this.
+- The official SMILES GA imports NLTK for its context-free grammar, although
+  NLTK was missing from the implementation plan's dependency list. It is now
+  pinned through `pyproject.toml` so the official mutation code is reproducible.
