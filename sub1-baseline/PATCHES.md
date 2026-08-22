@@ -1,0 +1,17 @@
+# Compatibility and integration notes
+
+- Official source: `wenhao-gao/mol_opt`, commit `2da631be85af8d10a2bb43f2de76a03171166190`.
+- The repository is a shallow partial clone with a sparse checkout of `data`,
+  `graph_ga`, `smiles_ga`, `gpbo`, `reinvent`, `screening`, and shared utilities.
+  This avoids downloading unrelated multi-GB pretrained assets. No tracked
+  official source file was modified.
+- PyTDC 1.1.15 imports `pkg_resources`, removed by setuptools 81+. The local
+  environment therefore pins `setuptools<81` (installed version 80.10.2).
+- The official optimizers' oracle wrapper was not used because its budget check
+  can admit one call beyond the cap and it does not emit the contract's trace.
+  The method kernels are called through the local contract wrapper instead.
+- Environment was previously ephemeral and unreproducible. Dependencies are now
+  pinned in `pyproject.toml` and locked in `uv.lock`. Always run through
+  `.venv/bin/python`.
+- scikit-learn is pinned to 1.2.2. Newer versions silently return 0.0 for the
+  GSK3B and JNK3 oracles. `tests/test_oracle_sanity.py` guards against this.
