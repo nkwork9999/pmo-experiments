@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Callable
 
 from ..oracle import BudgetedOracle
-from . import graph_ga, screening, smiles_ga
+from . import gpbo, graph_ga, screening, smiles_ga
 
 
 MethodFn = Callable[[BudgetedOracle, int], None]
@@ -14,6 +14,7 @@ _REGISTRY: dict[str, MethodFn] = {
     "screening": screening.run,
     "graph_ga": graph_ga.run,
     "smiles_ga": smiles_ga.run,
+    "gpbo": gpbo.run,
 }
 
 

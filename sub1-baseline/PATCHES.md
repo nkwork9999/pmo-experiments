@@ -18,3 +18,8 @@
 - The official SMILES GA imports NLTK for its context-free grammar, although
   NLTK was missing from the implementation plan's dependency list. It is now
   pinned through `pyproject.toml` so the official mutation code is reproducible.
+- GPBO is the plan's scikit-learn CPU fallback, not the official optimizer. The
+  official code requires GPyTorch and BoTorch in a Python 3.7-era environment;
+  adding those dependencies would violate the compact shared environment. This
+  fallback selects candidates from the fixed ZINC library and does not generate
+  new molecules.
