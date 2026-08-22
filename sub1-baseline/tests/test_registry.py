@@ -10,6 +10,7 @@ def test_available_lists_known_methods():
     assert "graph_ga" in names
     assert "smiles_ga" in names
     assert "gpbo" in names
+    assert "sp_ga" in names
 
 
 def test_get_method_raises_for_unknown_name():

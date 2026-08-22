@@ -55,7 +55,10 @@ def make_offspring(
             child = _official_reproduce(mating_pool, MUTATION_RATE)
         finally:
             random.setstate(module_state)
-        children.append("" if child is None else Chem.MolToSmiles(child, canonical=True))
+        try:
+            children.append("" if child is None else Chem.MolToSmiles(child, canonical=True))
+        except (RuntimeError, ValueError):
+            children.append("")
     return children
 
 

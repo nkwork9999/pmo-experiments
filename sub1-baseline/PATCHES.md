@@ -23,3 +23,7 @@
   adding those dependencies would violate the compact shared environment. This
   fallback selects candidates from the fixed ZINC library and does not generate
   new molecules.
+- The shared-harness SP-GA port was checked on GSK3B, seed 0, budget 1000.
+  Graph GA reached AUC Top-10 0.3425 in 80.9 s; SP-GA reached 0.4670 in
+  437.2 s. The proposed method reproduced the improvement but was about 5.4x
+  slower because it generates four times as many offspring and refits 64 trees.
