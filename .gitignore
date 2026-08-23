@@ -14,6 +14,12 @@ sub1-baseline/external/
 sub2-custom-oracle/data/
 sub2-custom-oracle/artifacts/*.joblib
 sub2-custom-oracle/artifacts/*.pkl
+official-pmo/data/
+official-pmo/oracle/
+official-pmo/experiments*/
+shared/external/
+shared/models/
+papers/*.pdf
 
 # macOS
 .DS_Store

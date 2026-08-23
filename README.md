@@ -13,7 +13,7 @@ custom solubility oracle.
 - SP-GA improved over Graph GA on Celecoxib rediscovery and GSK3B under the
   paired exploratory bootstrap analysis
 
-The full result table, plots, limitations, and custom-oracle experiment are in
+The full result table, plots, and custom-oracle experiment are in
 [the Japanese technical article](articles/01_pmo_benchmark_and_custom_oracle.md).
 
 > Status: this is an initial, reduced-budget study. It is not yet a full
