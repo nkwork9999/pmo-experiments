@@ -27,6 +27,7 @@ The full result table, plots, limitations, and custom-oracle experiment are in
 - `sub2-custom-oracle/`: AqSolDB solubility model, applicability-domain logic,
   tests, and initial GA experiment
 - `articles/`: detailed write-up
+- `official-pmo/`: upstream-compatible SP-GA adapter and resumable 23-task runner
 - `docs/superpowers/plans/`: implementation plan and audit trail
 
 ## Reproduce the initial benchmark
