@@ -1,1 +1,19 @@
-sub1-baseline/logs/
+# Python and local environments
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+*.py[cod]
+
+# Runtime logs and generated caches
+**/logs/
+**/.cache/
+
+# Large downloaded/generated assets (recreated by scripts)
+sub1-baseline/oracle/
+sub1-baseline/external/
+sub2-custom-oracle/data/
+sub2-custom-oracle/artifacts/*.joblib
+sub2-custom-oracle/artifacts/*.pkl
+
+# macOS
+.DS_Store

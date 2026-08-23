@@ -1,0 +1,21 @@
+[project]
+name = "pmo-custom-oracle"
+version = "0.1.0"
+requires-python = "==3.11.*"
+dependencies = [
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<3",
+  "pytdc>=1.1.14",
+  "pyyaml>=6,<7",
+  "rdkit>=2023.9.5,<2024.3.1",
+  "scikit-learn==1.2.2",
+  "setuptools<81",
+  "matplotlib>=3.9,<4",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<9"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
