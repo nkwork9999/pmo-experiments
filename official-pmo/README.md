@@ -1,6 +1,7 @@
 # Official PMO adapter
 
-This directory contains SP-GA in the layout required by the upstream
+This directory contains SP-GA and the independent MolLIBRA-G reproduction in
+the layout required by the upstream
 [`wenhao-gao/mol_opt`](https://github.com/wenhao-gao/mol_opt) contribution
 guide.
 
@@ -41,4 +42,50 @@ be safely resumed.
 ```bash
 python official-pmo/run_23_oracles.py \
   --upstream sub1-baseline/external/mol_opt
+```
+
+## MolLIBRA-G paper reproduction
+
+Read `REPRODUCIBILITY.md` before interpreting a score. The paper specifies the
+search algorithm but omits several fingerprint and GP settings; all concrete
+assumptions are listed there.
+
+Create the isolated environment:
+
+```bash
+cd official-pmo
+uv sync --group dev
+```
+
+The lock file fixes CLIP, MHNreact, `rd_filters`, BoTorch, PyTDC and
+scikit-learn 1.2.2. The old scikit-learn version is required to load the public
+TDC JNK3/GSK3B oracle pickles.
+
+Copy `main/mol_libra_g` and `main/graph_ga_paired` into the upstream `main/`
+directory. Then launch the first paired run:
+
+```bash
+uv run python run_mollibra_repro.py \
+  --upstream ../sub1-baseline/external/mol_opt \
+  --experiment-root ./experiments \
+  --clamp-repo ../shared/external/clamp \
+  --clamp-checkpoint ../shared/models/clamp_clip \
+  --oracles jnk3 --seeds 0 --budget 1000
+```
+
+The launcher gives both methods the same persisted ten-molecule ZINC manifest.
+MolLIBRA-G writes an atomic checkpoint every ten calls and records wall time,
+CPU time, RSS, swap delta, both AUC calculations, critic weights and progress.
+Completed units are skipped on rerun.
+
+After JNK3 seed 0 completes, use the requested three-task, five-seed grid:
+
+```bash
+uv run python run_mollibra_repro.py \
+  --upstream ../sub1-baseline/external/mol_opt \
+  --experiment-root ./experiments \
+  --clamp-repo ../shared/external/clamp \
+  --clamp-checkpoint ../shared/models/clamp_clip \
+  --oracles jnk3 gsk3b celecoxib_rediscovery \
+  --seeds 0 1 2 3 4 --budget 1000
 ```

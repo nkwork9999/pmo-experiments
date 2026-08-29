@@ -1,0 +1,84 @@
+{
+  "complete": true,
+  "diverse_archive": [
+    {
+      "call": 922,
+      "score": 0.8236075154835882,
+      "smiles": "NN1C=NN(Cc2ccccn2)N1S"
+    },
+    {
+      "call": 976,
+      "score": 0.8172712934300949,
+      "smiles": "S[N+]N1N(Br)C=NN1Cc1ccccn1"
+    },
+    {
+      "call": 819,
+      "score": 0.8145059014761205,
+      "smiles": "N#[N+]C1=NN(Cc2ccccn2)N(S)C1"
+    },
+    {
+      "call": 972,
+      "score": 0.8130247091563533,
+      "smiles": "N[N+]N1C=NN(Cc2ccccn2)N1Br"
+    },
+    {
+      "call": 652,
+      "score": 0.8128267870618959,
+      "smiles": "CC1=C([N+]#N)N(Cc2ccccn2)N=NN1Cc1ccccn1"
+    },
+    {
+      "call": 905,
+      "score": 0.8122191766456268,
+      "smiles": "CN1C=NN(Cc2ccccn2)N1[N+]N"
+    },
+    {
+      "call": 721,
+      "score": 0.8118095311411501,
+      "smiles": "BrN1N(Cc2ccccn2)C=NN1Cc1ccccn1"
+    },
+    {
+      "call": 666,
+      "score": 0.8111503480380207,
+      "smiles": "c1ccc(Cn2cccc2)nc1"
+    },
+    {
+      "call": 940,
+      "score": 0.8106760547512428,
+      "smiles": "N[N+][N+]Cc1ccccn1"
+    },
+    {
+      "call": 934,
+      "score": 0.8106715064232204,
+      "smiles": "N[N+]CCCS"
+    }
+  ],
+  "problem": null,
+  "row": {
+    "ad_in_rate": 0.894,
+    "archive_diversity_target_pass": true,
+    "archive_top10_diversity": 0.6144645496361414,
+    "archive_top10_mean": 0.8137762823607313,
+    "budget": 1000,
+    "final_gp_weights": [
+      0.20536257664195948,
+      0.18981044941784617,
+      0.1897400663326811,
+      0.21349894122345447,
+      0.15401053453283034,
+      0.047577431851228216
+    ],
+    "max_final_gp_weight": 0.21349894122345447,
+    "oracle_calls": 1000,
+    "peak_rss_bytes": 1104101376,
+    "top10_auc_pmo": 0.7607380591058186,
+    "top10_diversity": 0.4602334905934793,
+    "top10_mean": 0.815092975253951,
+    "wall_seconds": 7975.898862791,
+    "weight_collapse": {
+      "collapsed": false,
+      "critic_index": null,
+      "first_call": null
+    }
+  },
+  "variant": "stable_v1"
+}

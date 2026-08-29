@@ -1,0 +1,540 @@
+{
+  "schema_version": 1,
+  "criterion": "local five-seed mean lies within paper mean plus/minus one paper SD",
+  "paper_source": "https://arxiv.org/html/2602.07002#S5.T1",
+  "complete": true,
+  "missing": [],
+  "runs": [
+    {
+      "method": "graph_ga_paired",
+      "task": "jnk3",
+      "seed": 0,
+      "score": 0.16285000000000002,
+      "wall_seconds": 189.56265074999828,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 131.87634799999998,
+      "peak_rss_bytes": 507822080,
+      "resource_path": "./runs/graph_ga_paired/jnk3/seed_0/budget_1000/resources.json"
+    },
+    {
+      "method": "graph_ga_paired",
+      "task": "jnk3",
+      "seed": 1,
+      "score": 0.44905000000000006,
+      "wall_seconds": 60.67469045799953,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 53.224954999999994,
+      "peak_rss_bytes": 624017408,
+      "resource_path": "./runs/graph_ga_paired/jnk3/seed_1/budget_1000/resources.json"
+    },
+    {
+      "method": "graph_ga_paired",
+      "task": "jnk3",
+      "seed": 2,
+      "score": 0.1633,
+      "wall_seconds": 59.05233695900006,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 49.630697000000055,
+      "peak_rss_bytes": 729169920,
+      "resource_path": "./runs/graph_ga_paired/jnk3/seed_2/budget_1000/resources.json"
+    },
+    {
+      "method": "graph_ga_paired",
+      "task": "jnk3",
+      "seed": 3,
+      "score": 0.2475,
+      "wall_seconds": 51.353876708000826,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 41.24974300000031,
+      "peak_rss_bytes": 1144684544,
+      "resource_path": "./runs/graph_ga_paired/jnk3/seed_3/budget_1000/resources.json"
+    },
+    {
+      "method": "graph_ga_paired",
+      "task": "jnk3",
+      "seed": 4,
+      "score": 0.139,
+      "wall_seconds": 39.24610158300129,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 29.809384000000136,
+      "peak_rss_bytes": 1453916160,
+      "resource_path": "./runs/graph_ga_paired/jnk3/seed_4/budget_1000/resources.json"
+    },
+    {
+      "method": "graph_ga_paired",
+      "task": "gsk3b",
+      "seed": 0,
+      "score": 0.37295,
+      "wall_seconds": 49.168777333001344,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 39.785745,
+      "peak_rss_bytes": 449511424,
+      "resource_path": "./runs/graph_ga_paired/gsk3b/seed_0/budget_1000/resources.json"
+    },
+    {
+      "method": "graph_ga_paired",
+      "task": "gsk3b",
+      "seed": 1,
+      "score": 0.3702,
+      "wall_seconds": 57.51505791700038,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 46.62037600000258,
+      "peak_rss_bytes": 1231142912,
+      "resource_path": "./runs/graph_ga_paired/gsk3b/seed_1/budget_1000/resources.json"
+    },
+    {
+      "method": "graph_ga_paired",
+      "task": "gsk3b",
+      "seed": 2,
+      "score": 0.38135,
+      "wall_seconds": 70.84808995799904,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 61.19375299999956,
+      "peak_rss_bytes": 1539653632,
+      "resource_path": "./runs/graph_ga_paired/gsk3b/seed_2/budget_1000/resources.json"
+    },
+    {
+      "method": "graph_ga_paired",
+      "task": "gsk3b",
+      "seed": 3,
+      "score": 0.4736499999999999,
+      "wall_seconds": 44.16207695799676,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 34.764578000002075,
+      "peak_rss_bytes": 1422999552,
+      "resource_path": "./runs/graph_ga_paired/gsk3b/seed_3/budget_1000/resources.json"
+    },
+    {
+      "method": "graph_ga_paired",
+      "task": "gsk3b",
+      "seed": 4,
+      "score": 0.44210000000000005,
+      "wall_seconds": 72.95506854200357,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 64.99722499999916,
+      "peak_rss_bytes": 700874752,
+      "resource_path": "./runs/graph_ga_paired/gsk3b/seed_4/budget_1000/resources.json"
+    },
+    {
+      "method": "graph_ga_paired",
+      "task": "celecoxib_rediscovery",
+      "seed": 0,
+      "score": 0.3606272209954852,
+      "wall_seconds": 42.56251599999814,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 42.51909500000011,
+      "peak_rss_bytes": 1145962496,
+      "resource_path": "./runs/graph_ga_paired/celecoxib_rediscovery/seed_0/budget_1000/resources.json"
+    },
+    {
+      "method": "graph_ga_paired",
+      "task": "celecoxib_rediscovery",
+      "seed": 1,
+      "score": 0.3484975819553652,
+      "wall_seconds": 31.55619120799929,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 30.93950699999914,
+      "peak_rss_bytes": 1126957056,
+      "resource_path": "./runs/graph_ga_paired/celecoxib_rediscovery/seed_1/budget_1000/resources.json"
+    },
+    {
+      "method": "graph_ga_paired",
+      "task": "celecoxib_rediscovery",
+      "seed": 2,
+      "score": 0.357016701322128,
+      "wall_seconds": 25.957890124998812,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 25.555523999999423,
+      "peak_rss_bytes": 1185824768,
+      "resource_path": "./runs/graph_ga_paired/celecoxib_rediscovery/seed_2/budget_1000/resources.json"
+    },
+    {
+      "method": "graph_ga_paired",
+      "task": "celecoxib_rediscovery",
+      "seed": 3,
+      "score": 0.350417576935225,
+      "wall_seconds": 37.80327904099977,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 36.60550900000089,
+      "peak_rss_bytes": 1437007872,
+      "resource_path": "./runs/graph_ga_paired/celecoxib_rediscovery/seed_3/budget_1000/resources.json"
+    },
+    {
+      "method": "graph_ga_paired",
+      "task": "celecoxib_rediscovery",
+      "seed": 4,
+      "score": 0.33972368237088263,
+      "wall_seconds": 50.751146082999185,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 46.90049099999669,
+      "peak_rss_bytes": 1364574208,
+      "resource_path": "./runs/graph_ga_paired/celecoxib_rediscovery/seed_4/budget_1000/resources.json"
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "jnk3",
+      "seed": 0,
+      "score": 0.31065,
+      "wall_seconds": 13985.96685041701,
+      "wall_source": "progress_segments_lower_bound",
+      "cpu_seconds_last_segment": 3229.657036,
+      "peak_rss_bytes": 1797668864,
+      "resource_path": "./runs/mol_libra_g/jnk3/seed_0/budget_1000/resources.json"
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "jnk3",
+      "seed": 1,
+      "score": 0.74275,
+      "wall_seconds": 11109.198971208,
+      "wall_source": "progress_segments_lower_bound",
+      "cpu_seconds_last_segment": 3199.2108789999997,
+      "peak_rss_bytes": 1690320896,
+      "resource_path": "./runs/mol_libra_g/jnk3/seed_1/budget_1000/resources.json"
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "jnk3",
+      "seed": 2,
+      "score": 0.30390000000000006,
+      "wall_seconds": 6206.929233999999,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 7417.934106,
+      "peak_rss_bytes": 2069381120,
+      "resource_path": "./runs/mol_libra_g/jnk3/seed_2/budget_1000/resources.json"
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "jnk3",
+      "seed": 3,
+      "score": 0.5753,
+      "wall_seconds": 6948.491696916,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 8238.97009,
+      "peak_rss_bytes": 2040168448,
+      "resource_path": "./runs/mol_libra_g/jnk3/seed_3/budget_1000/resources.json"
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "jnk3",
+      "seed": 4,
+      "score": 0.4298,
+      "wall_seconds": 6281.1264788339995,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 7624.420857000001,
+      "peak_rss_bytes": 2553397248,
+      "resource_path": "./runs/mol_libra_g/jnk3/seed_4/budget_1000/resources.json"
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "gsk3b",
+      "seed": 0,
+      "score": 0.64595,
+      "wall_seconds": 7088.252020748998,
+      "wall_source": "progress_segments_lower_bound",
+      "cpu_seconds_last_segment": 2866.593804,
+      "peak_rss_bytes": 1754316800,
+      "resource_path": "./runs/mol_libra_g/gsk3b/seed_0/budget_1000/resources.json"
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "gsk3b",
+      "seed": 1,
+      "score": 0.6002000000000001,
+      "wall_seconds": 7814.132006874999,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 9015.285047000001,
+      "peak_rss_bytes": 1854521344,
+      "resource_path": "./runs/mol_libra_g/gsk3b/seed_1/budget_1000/resources.json"
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "gsk3b",
+      "seed": 2,
+      "score": 0.4836,
+      "wall_seconds": 6034.720007583997,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 7357.095137000004,
+      "peak_rss_bytes": 2449063936,
+      "resource_path": "./runs/mol_libra_g/gsk3b/seed_2/budget_1000/resources.json"
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "gsk3b",
+      "seed": 3,
+      "score": 0.7403000000000001,
+      "wall_seconds": 8765.113070750005,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 10020.66592,
+      "peak_rss_bytes": 2349875200,
+      "resource_path": "./runs/mol_libra_g/gsk3b/seed_3/budget_1000/resources.json"
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "gsk3b",
+      "seed": 4,
+      "score": 0.62915,
+      "wall_seconds": 14334.123332248997,
+      "wall_source": "progress_segments_lower_bound",
+      "cpu_seconds_last_segment": 9242.966036,
+      "peak_rss_bytes": 1823834112,
+      "resource_path": "./runs/mol_libra_g/gsk3b/seed_4/budget_1000/resources.json"
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "celecoxib_rediscovery",
+      "seed": 0,
+      "score": 0.3737252616348359,
+      "wall_seconds": 8137.494091959001,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 9283.160925,
+      "peak_rss_bytes": 2354282496,
+      "resource_path": "./runs/mol_libra_g/celecoxib_rediscovery/seed_0/budget_1000/resources.json"
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "celecoxib_rediscovery",
+      "seed": 1,
+      "score": 0.4207222035176858,
+      "wall_seconds": 5119.525257333,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 6286.677554,
+      "peak_rss_bytes": 2058420224,
+      "resource_path": "./runs/mol_libra_g/celecoxib_rediscovery/seed_1/budget_1000/resources.json"
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "celecoxib_rediscovery",
+      "seed": 2,
+      "score": 0.5093438591287122,
+      "wall_seconds": 5960.383817791,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 7099.582637000001,
+      "peak_rss_bytes": 1984462848,
+      "resource_path": "./runs/mol_libra_g/celecoxib_rediscovery/seed_2/budget_1000/resources.json"
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "celecoxib_rediscovery",
+      "seed": 3,
+      "score": 0.4030954486915915,
+      "wall_seconds": 6474.938819000003,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 7659.7642140000025,
+      "peak_rss_bytes": 1980219392,
+      "resource_path": "./runs/mol_libra_g/celecoxib_rediscovery/seed_3/budget_1000/resources.json"
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "celecoxib_rediscovery",
+      "seed": 4,
+      "score": 0.43721987273786483,
+      "wall_seconds": 6152.206140541999,
+      "wall_source": "resources_exact",
+      "cpu_seconds_last_segment": 7093.498292000004,
+      "peak_rss_bytes": 1961820160,
+      "resource_path": "./runs/mol_libra_g/celecoxib_rediscovery/seed_4/budget_1000/resources.json"
+    }
+  ],
+  "groups": [
+    {
+      "method": "graph_ga_paired",
+      "task": "jnk3",
+      "n": 5,
+      "values": [
+        0.16285000000000002,
+        0.44905000000000006,
+        0.1633,
+        0.2475,
+        0.139
+      ],
+      "mean": 0.23234000000000005,
+      "sample_std": 0.12796560768425244,
+      "paper_mean": 0.301,
+      "paper_std": 0.071,
+      "paper_one_sd_interval": [
+        0.22999999999999998,
+        0.372
+      ],
+      "mean_within_paper_one_sd": true,
+      "mean_minus_paper_mean": -0.06865999999999994,
+      "wall_seconds_sum": 399.889656458,
+      "wall_seconds_mean": 79.9779312916,
+      "peak_rss_bytes_max": 1453916160
+    },
+    {
+      "method": "graph_ga_paired",
+      "task": "gsk3b",
+      "n": 5,
+      "values": [
+        0.37295,
+        0.3702,
+        0.38135,
+        0.4736499999999999,
+        0.44210000000000005
+      ],
+      "mean": 0.40804999999999997,
+      "sample_std": 0.04701139489528042,
+      "paper_mean": 0.523,
+      "paper_std": 0.047,
+      "paper_one_sd_interval": [
+        0.47600000000000003,
+        0.5700000000000001
+      ],
+      "mean_within_paper_one_sd": false,
+      "mean_minus_paper_mean": -0.11495000000000005,
+      "wall_seconds_sum": 294.6490707080011,
+      "wall_seconds_mean": 58.92981414160022,
+      "peak_rss_bytes_max": 1539653632
+    },
+    {
+      "method": "graph_ga_paired",
+      "task": "celecoxib_rediscovery",
+      "n": 5,
+      "values": [
+        0.3606272209954852,
+        0.3484975819553652,
+        0.357016701322128,
+        0.350417576935225,
+        0.33972368237088263
+      ],
+      "mean": 0.35125655271581724,
+      "sample_std": 0.008098018806857656,
+      "paper_mean": 0.424,
+      "paper_std": 0.049,
+      "paper_one_sd_interval": [
+        0.375,
+        0.473
+      ],
+      "mean_within_paper_one_sd": false,
+      "mean_minus_paper_mean": -0.07274344728418275,
+      "wall_seconds_sum": 188.6310224569952,
+      "wall_seconds_mean": 37.72620449139904,
+      "peak_rss_bytes_max": 1437007872
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "jnk3",
+      "n": 5,
+      "values": [
+        0.31065,
+        0.74275,
+        0.30390000000000006,
+        0.5753,
+        0.4298
+      ],
+      "mean": 0.47248,
+      "sample_std": 0.187114652686528,
+      "paper_mean": 0.376,
+      "paper_std": 0.156,
+      "paper_one_sd_interval": [
+        0.22,
+        0.532
+      ],
+      "mean_within_paper_one_sd": true,
+      "mean_minus_paper_mean": 0.09648000000000001,
+      "wall_seconds_sum": 44531.713231375004,
+      "wall_seconds_mean": 8906.342646275001,
+      "peak_rss_bytes_max": 2553397248
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "gsk3b",
+      "n": 5,
+      "values": [
+        0.64595,
+        0.6002000000000001,
+        0.4836,
+        0.7403000000000001,
+        0.62915
+      ],
+      "mean": 0.6198400000000001,
+      "sample_std": 0.09250146890725577,
+      "paper_mean": 0.52,
+      "paper_std": 0.056,
+      "paper_one_sd_interval": [
+        0.464,
+        0.5760000000000001
+      ],
+      "mean_within_paper_one_sd": false,
+      "mean_minus_paper_mean": 0.09984000000000004,
+      "wall_seconds_sum": 44036.340438207,
+      "wall_seconds_mean": 8807.2680876414,
+      "peak_rss_bytes_max": 2449063936
+    },
+    {
+      "method": "mol_libra_g",
+      "task": "celecoxib_rediscovery",
+      "n": 5,
+      "values": [
+        0.3737252616348359,
+        0.4207222035176858,
+        0.5093438591287122,
+        0.4030954486915915,
+        0.43721987273786483
+      ],
+      "mean": 0.428821329142138,
+      "sample_std": 0.05078731826345461,
+      "paper_mean": 0.418,
+      "paper_std": 0.029,
+      "paper_one_sd_interval": [
+        0.38899999999999996,
+        0.447
+      ],
+      "mean_within_paper_one_sd": true,
+      "mean_minus_paper_mean": 0.010821329142138014,
+      "wall_seconds_sum": 31844.548126625003,
+      "wall_seconds_mean": 6368.909625325001,
+      "peak_rss_bytes_max": 2354282496
+    }
+  ],
+  "paired": [
+    {
+      "task": "jnk3",
+      "n": 5,
+      "mol_libra_minus_graph_ga": [
+        0.14779999999999996,
+        0.29369999999999996,
+        0.14060000000000006,
+        0.32780000000000004,
+        0.2908
+      ],
+      "mean_difference": 0.24014000000000002,
+      "sample_std_difference": 0.08881761086631412,
+      "mol_libra_wins": 5
+    },
+    {
+      "task": "gsk3b",
+      "n": 5,
+      "mol_libra_minus_graph_ga": [
+        0.273,
+        0.2300000000000001,
+        0.10224999999999995,
+        0.26665000000000016,
+        0.18704999999999994
+      ],
+      "mean_difference": 0.21179000000000006,
+      "sample_std_difference": 0.07017650425890427,
+      "mol_libra_wins": 5
+    },
+    {
+      "task": "celecoxib_rediscovery",
+      "n": 5,
+      "mol_libra_minus_graph_ga": [
+        0.013098040639350661,
+        0.07222462156232062,
+        0.15232715780658418,
+        0.05267787175636646,
+        0.0974961903669822
+      ],
+      "mean_difference": 0.07756477642632083,
+      "sample_std_difference": 0.0519386903771453,
+      "mol_libra_wins": 5
+    }
+  ],
+  "caveats": [
+    "graph_ga_paired is a same-initialization fairness control, not the paper's historical Graph GA implementation",
+    "mol_libra_g is a paper-faithful independent implementation because author-omitted settings are unavailable",
+    "wall time reconstructed from progress segments is a lower bound when a run was interrupted between log points"
+  ]
+}

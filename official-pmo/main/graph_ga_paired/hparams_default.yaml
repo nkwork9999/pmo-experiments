@@ -1,0 +1,7 @@
+budget: 1000
+n_init: 10
+n_elite: 30
+n_pairs: 10
+n_siblings: 5
+mutation_rate: 0.067
+progress_every: 100

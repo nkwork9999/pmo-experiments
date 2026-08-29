@@ -1,0 +1,178 @@
+{
+  "comparison_warning": "The no-diversity baseline currently has seed 0 only; its delta must not be treated as a paired five-seed significance test.",
+  "complete": true,
+  "completed_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "mean_std": {
+    "ad_in_rate": {
+      "mean": 0.8866000000000002,
+      "std": 0.09252729327068852
+    },
+    "exact_novel_rate": {
+      "mean": 0.9970000000000001,
+      "std": 0.0015811388300841912
+    },
+    "peak_rss_bytes": {
+      "mean": 1036291276.8,
+      "std": 120299977.93667011
+    },
+    "peak_swap_bytes": {
+      "mean": 8462912716.8,
+      "std": 2157542659.033311
+    },
+    "scaffold_novel_rate": {
+      "mean": 0.38580000000000003,
+      "std": 0.4374787994863294
+    },
+    "top10_ad_in_rate": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "top10_auc_pmo": {
+      "mean": 0.7973719047858107,
+      "std": 0.04342994181278337
+    },
+    "top10_diversity": {
+      "mean": 0.40491311182125045,
+      "std": 0.19790201142853595
+    },
+    "top10_mean": {
+      "mean": 0.8565515717043937,
+      "std": 0.04528405771243938
+    },
+    "wall_seconds": {
+      "mean": 6582.992651799999,
+      "std": 2717.252573215655
+    }
+  },
+  "missing_seeds": [],
+  "rows": [
+    {
+      "ad_in_rate": 0.896,
+      "budget": 1000,
+      "exact_novel_rate": 0.997,
+      "id": "d_mol_no_clamp_diverse_l015",
+      "method": "mol_libra_g",
+      "oracle_calls": 1000,
+      "peak_rss_bytes": 1100185600,
+      "peak_swap_bytes": 6550257664,
+      "problem": null,
+      "scaffold_novel_rate": 0.072,
+      "seed": 0,
+      "top10_ad_in_rate": 1.0,
+      "top10_auc_pmo": 0.8336925819273622,
+      "top10_diversity": 0.09860159448394745,
+      "top10_mean": 0.8983067656405727,
+      "wall_seconds": 5301.027738125,
+      "weight_collapse": {
+        "collapsed": false,
+        "critic_index": null,
+        "first_call": null
+      }
+    },
+    {
+      "ad_in_rate": 0.897,
+      "exact_novel_rate": 0.995,
+      "oracle_calls": 1000,
+      "peak_rss_bytes": 1032749056,
+      "peak_swap_bytes": 5719785472,
+      "scaffold_novel_rate": 0.102,
+      "seed": 1,
+      "top10_ad_in_rate": 1.0,
+      "top10_auc_pmo": 0.79767492884696,
+      "top10_diversity": 0.5414205074462797,
+      "top10_mean": 0.8711269507795389,
+      "wall_seconds": 3737.3526673330016,
+      "weight_collapse": {
+        "collapsed": false,
+        "critic_index": null,
+        "first_call": null
+      }
+    },
+    {
+      "ad_in_rate": 0.918,
+      "exact_novel_rate": 0.996,
+      "oracle_calls": 1000,
+      "peak_rss_bytes": 1098661888,
+      "peak_swap_bytes": 9788981248,
+      "scaffold_novel_rate": 0.027,
+      "seed": 2,
+      "top10_ad_in_rate": 1.0,
+      "top10_auc_pmo": 0.8432139637380074,
+      "top10_diversity": 0.6109306290213172,
+      "top10_mean": 0.8952409142254292,
+      "wall_seconds": 8401.227655540999,
+      "weight_collapse": {
+        "collapsed": true,
+        "critic_index": 2,
+        "first_call": 70
+      }
+    },
+    {
+      "ad_in_rate": 0.987,
+      "exact_novel_rate": 0.999,
+      "oracle_calls": 1000,
+      "peak_rss_bytes": 829374464,
+      "peak_swap_bytes": 10387587072,
+      "scaffold_novel_rate": 0.879,
+      "seed": 3,
+      "top10_ad_in_rate": 1.0,
+      "top10_auc_pmo": 0.7751595505147811,
+      "top10_diversity": 0.3633448775081638,
+      "top10_mean": 0.8198903059603808,
+      "wall_seconds": 10366.381846541997,
+      "weight_collapse": {
+        "collapsed": false,
+        "critic_index": null,
+        "first_call": null
+      }
+    },
+    {
+      "ad_in_rate": 0.735,
+      "exact_novel_rate": 0.998,
+      "oracle_calls": 1000,
+      "peak_rss_bytes": 1120485376,
+      "peak_swap_bytes": 9867952128,
+      "scaffold_novel_rate": 0.849,
+      "seed": 4,
+      "top10_ad_in_rate": 1.0,
+      "top10_auc_pmo": 0.7371184989019427,
+      "top10_diversity": 0.4102679506465442,
+      "top10_mean": 0.7981929219160467,
+      "wall_seconds": 5108.973351458997,
+      "weight_collapse": {
+        "collapsed": true,
+        "critic_index": 4,
+        "first_call": 140
+      }
+    }
+  ],
+  "seed0_baseline_no_clamp": {
+    "ad_in_rate": 0.833,
+    "ad_mode": "full",
+    "clamp_enabled": false,
+    "exact_novel_rate": 0.999,
+    "group": "B",
+    "id": "b_mol_no_clamp",
+    "method": "mol_libra_g",
+    "oracle_calls": 1000,
+    "peak_rss_bytes": 1321713664,
+    "peak_swap_bytes": 9330229248,
+    "scaffold_novel_rate": 0.555,
+    "top10_ad_in_rate": 1.0,
+    "top10_auc_pmo": 0.7771637484951931,
+    "top10_diversity": 0.3497677540062206,
+    "top10_mean": 0.8294017253719892,
+    "wall_seconds": 6215.747310999999,
+    "weight_collapse": {
+      "collapsed": false,
+      "critic_index": null,
+      "first_call": null
+    }
+  }
+}

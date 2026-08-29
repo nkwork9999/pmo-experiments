@@ -1,0 +1,18 @@
+{
+  "seed": 4,
+  "size": 10,
+  "source": "PyTDC MolGen(name='ZINC')",
+  "smiles": [
+    "COc1ccc([C@]2(C)N(O)[C@H](C)C(c3ccccc3)=[N+]2[O-])cc1OC",
+    "CCOc1ccc([C@@H](C[NH3+])N(C)[C@@H]2CCSC2)cc1",
+    "Cc1ccccc1[C@@H](O)CNC(=O)c1cc(C(C)C)no1",
+    "CC[C@H](NC(=O)NCCCn1cc[nH+]c1C)c1nccs1",
+    "COC(=O)C(Sc1ccc(O)c(C)c1)(C(F)(F)F)C(F)(F)F",
+    "CC[C@H](C)CN(CC)C(=O)C(=O)NCC[NH3+]",
+    "Cc1ccc(C(=O)CCC(=O)Nc2ccc3c(c2)CCC3)cc1",
+    "O=C1N/C(=N\\c2ccccn2)S[C@@H]1Cc1cccc(C(F)(F)F)c1",
+    "C/C=C(/C)C(=O)O[C@H]([C@@H](O)c1cc2ccc(=O)oc2cc1OC)C(C)(C)O",
+    "CC[C@@H](C)CN(CC)C(=O)NC1CCC(Oc2ccc(C#N)cn2)CC1"
+  ],
+  "smiles_sha256": "f66137b559d7b78190d105cc7d29a2ed01125dcd91e9e5ffb29bfec4678c2b74"
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "call": 922,
+    "score": 0.8236075154835882,
+    "smiles": "NN1C=NN(Cc2ccccn2)N1S"
+  },
+  {
+    "call": 976,
+    "score": 0.8172712934300949,
+    "smiles": "S[N+]N1N(Br)C=NN1Cc1ccccn1"
+  },
+  {
+    "call": 819,
+    "score": 0.8145059014761205,
+    "smiles": "N#[N+]C1=NN(Cc2ccccn2)N(S)C1"
+  },
+  {
+    "call": 972,
+    "score": 0.8130247091563533,
+    "smiles": "N[N+]N1C=NN(Cc2ccccn2)N1Br"
+  },
+  {
+    "call": 652,
+    "score": 0.8128267870618959,
+    "smiles": "CC1=C([N+]#N)N(Cc2ccccn2)N=NN1Cc1ccccn1"
+  },
+  {
+    "call": 905,
+    "score": 0.8122191766456268,
+    "smiles": "CN1C=NN(Cc2ccccn2)N1[N+]N"
+  },
+  {
+    "call": 721,
+    "score": 0.8118095311411501,
+    "smiles": "BrN1N(Cc2ccccn2)C=NN1Cc1ccccn1"
+  },
+  {
+    "call": 666,
+    "score": 0.8111503480380207,
+    "smiles": "c1ccc(Cn2cccc2)nc1"
+  },
+  {
+    "call": 940,
+    "score": 0.8106760547512428,
+    "smiles": "N[N+][N+]Cc1ccccn1"
+  },
+  {
+    "call": 934,
+    "score": 0.8106715064232204,
+    "smiles": "N[N+]CCCS"
+  }
+]

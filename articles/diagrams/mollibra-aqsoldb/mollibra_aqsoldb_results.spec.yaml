@@ -1,0 +1,2062 @@
+schemaVersion: 1
+meta:
+  title: MolLIBRA-G × AqSolDB 実験結果
+  source: generated
+  description: 記事掲載用の実験概要・依存関係・診断・アルゴリズム・5 seeds結果・安定化計画
+pages:
+  - id: overview
+    name: 01_結論サマリー
+    meta:
+      title: MolLIBRA-G × AqSolDB — 結論サマリー
+      description: 多様性制御は平均改善したが、seed依存が大きく部分成功に留まった。
+      theme: tech-blue
+      layout: horizontal
+      canvas: 1600x900
+    nodes:
+      - id: title
+        label: MolLIBRA-G × AqSolDB：多様性を増やしながら溶解度探索できたか？
+        type: text
+        bounds:
+          x: 64
+          'y': 40
+          width: 1472
+          height: 56
+        style:
+          fontSize: 28
+          bold: true
+          fontColor: '#172033'
+          align: left
+      - id: subtitle
+        label: Graph GA候補生成＋6種GP＋多様性再ランキング｜CLAMPなし｜1,000 calls × 5 seeds
+        type: text
+        bounds:
+          x: 66
+          'y': 96
+          width: 1400
+          height: 36
+        style:
+          fontSize: 16
+          fontColor: '#56657A'
+          align: left
+      - id: auc
+        label: |-
+          Top-10 AUC
+          0.7974 ± 0.0434
+        type: service
+        bounds:
+          x: 70
+          'y': 160
+          width: 330
+          height: 130
+        style:
+          fillColor: '#EAF3FF'
+          strokeColor: '#2F80ED'
+          fontColor: '#172033'
+          fontSize: 22
+          bold: true
+      - id: mean
+        label: |-
+          Top-10平均スコア
+          0.8566 ± 0.0453
+        type: service
+        bounds:
+          x: 450
+          'y': 160
+          width: 330
+          height: 130
+        style:
+          fillColor: '#E8F8F5'
+          strokeColor: '#00A6A6'
+          fontColor: '#172033'
+          fontSize: 22
+          bold: true
+      - id: diversity
+        label: |-
+          Top-10多様性
+          0.4049 ± 0.1979
+        type: service
+        bounds:
+          x: 830
+          'y': 160
+          width: 330
+          height: 130
+        style:
+          fillColor: '#F1ECFF'
+          strokeColor: '#7C3AED'
+          fontColor: '#172033'
+          fontSize: 22
+          bold: true
+      - id: ad
+        label: |-
+          Top-10 AD内率
+          100%
+        type: service
+        bounds:
+          x: 1210
+          'y': 160
+          width: 320
+          height: 130
+        style:
+          fillColor: '#EAF7EE'
+          strokeColor: '#27AE60'
+          fontColor: '#172033'
+          fontSize: 22
+          bold: true
+      - id: original
+        label: |-
+          元のMolLIBRA-G
+          CLAMPあり
+          AUC 0.7595｜多様性 0.2422
+        type: service
+        bounds:
+          x: 90
+          'y': 380
+          width: 310
+          height: 145
+        style:
+          fillColor: '#FFFFFF'
+          strokeColor: '#94A3B8'
+          fontSize: 17
+      - id: no_clamp
+        label: |-
+          診断：CLAMPを外す
+          相関中央値 −0.0168
+          AUC 0.7772｜多様性 0.3498
+        type: service
+        bounds:
+          x: 470
+          'y': 380
+          width: 310
+          height: 145
+        style:
+          fillColor: '#FFF8E7'
+          strokeColor: '#F2994A'
+          fontSize: 17
+      - id: diverse
+        label: |-
+          多様性項 λ=0.15
+          5 seeds平均
+          AUC 0.7974｜多様性 0.4049
+        type: service
+        bounds:
+          x: 850
+          'y': 380
+          width: 310
+          height: 145
+        style:
+          fillColor: '#EAF3FF'
+          strokeColor: '#2F80ED'
+          fontSize: 17
+          bold: true
+      - id: graphga
+        label: |-
+          Graph GA（seed 0）
+          強い比較対象
+          AUC 0.8150｜多様性 0.5784
+        type: service
+        bounds:
+          x: 1230
+          'y': 380
+          width: 280
+          height: 145
+        style:
+          fillColor: '#EAF7EE'
+          strokeColor: '#27AE60'
+          fontSize: 17
+      - id: verdict
+        label: |-
+          判定：部分成功
+          平均は改善したが、多様性が 0.0986〜0.6109 と大きく変動。
+          「探索時に少し多様性を足す」だけでは、最終Top-10の類似集中を安定して防げない。
+        type: decision
+        bounds:
+          x: 420
+          'y': 650
+          width: 760
+          height: 150
+        style:
+          fillColor: '#FFF3E0'
+          strokeColor: '#F2994A'
+          fontColor: '#7A3E00'
+          fontSize: 18
+          bold: true
+      - id: note
+        label: 比較上の注意：多様性なしのCLAMP-off比較対象はseed 0のみ。5-seed有意差とは扱わない。
+        type: text
+        bounds:
+          x: 380
+          'y': 825
+          width: 840
+          height: 34
+        style:
+          fontSize: 14
+          fontColor: '#56657A'
+          align: center
+    edges:
+      - id: ov_e1
+        from: original
+        to: no_clamp
+        label: CLAMP監査
+        type: primary
+      - id: ov_e2
+        from: no_clamp
+        to: diverse
+        label: 多様性を追加
+        type: primary
+      - id: ov_e3
+        from: diverse
+        to: graphga
+        label: 比較
+        type: data
+      - id: ov_e4
+        from: diverse
+        to: verdict
+        label: 5 seedsで判定
+        type: primary
+      - id: ov_e5
+        from: graphga
+        to: verdict
+        label: 未到達
+        type: data
+    modules: []
+  - id: dependencies
+    name: 02_依存関係
+    meta:
+      title: 実験システムの依存関係
+      description: データ、オラクル、探索、批評器、安全策、永続化、評価の依存関係。
+      theme: tech-blue
+      layout: horizontal
+      canvas: 1600x900
+    nodes:
+      - id: dep_title
+        label: AqSolDB溶解度探索：どの部品が何に依存しているか
+        type: text
+        bounds:
+          x: 60
+          'y': 35
+          width: 1480
+          height: 50
+        style:
+          fontSize: 28
+          bold: true
+          fontColor: '#172033'
+          align: left
+      - id: data_header
+        label: ① データと凍結オラクル
+        type: service
+        bounds:
+          x: 55
+          'y': 105
+          width: 240
+          height: 42
+        style:
+          fillColor: '#F1F5F9'
+          strokeColor: '#94A3B8'
+          fontSize: 16
+          bold: true
+      - id: search_header
+        label: ② 候補生成
+        type: service
+        bounds:
+          x: 355
+          'y': 105
+          width: 250
+          height: 42
+        style:
+          fillColor: '#E6F7FB'
+          strokeColor: '#38BDF8'
+          fontSize: 16
+          bold: true
+      - id: critic_header
+        label: ③ 候補の事前評価
+        type: service
+        bounds:
+          x: 665
+          'y': 105
+          width: 270
+          height: 42
+        style:
+          fillColor: '#F1ECFF'
+          strokeColor: '#8B5CF6'
+          fontSize: 16
+          bold: true
+      - id: guard_header
+        label: ④ 安全策・実行管理
+        type: service
+        bounds:
+          x: 995
+          'y': 105
+          width: 250
+          height: 42
+        style:
+          fillColor: '#FFF4DB'
+          strokeColor: '#F2994A'
+          fontSize: 16
+          bold: true
+      - id: eval_header
+        label: ⑤ 評価と記事化
+        type: service
+        bounds:
+          x: 1305
+          'y': 105
+          width: 240
+          height: 42
+        style:
+          fillColor: '#EAF7EE'
+          strokeColor: '#27AE60'
+          fontSize: 16
+          bold: true
+      - id: aqsoldb
+        label: |-
+          AqSolDB
+          logS教師データ
+          89.4%が負値
+        type: database
+        bounds:
+          x: 70
+          'y': 155
+          width: 210
+          height: 105
+        style:
+          fontSize: 16
+      - id: features
+        label: |-
+          Morgan FP＋
+          RDKit記述子
+        type: feature
+        bounds:
+          x: 70
+          'y': 315
+          width: 210
+          height: 86
+        style:
+          fontSize: 16
+      - id: oracle
+        label: |-
+          凍結ExtraTrees
+          溶解度オラクル
+          再学習しない
+        type: service
+        bounds:
+          x: 70
+          'y': 455
+          width: 210
+          height: 110
+        style:
+          fontSize: 16
+          fillColor: '#EAF3FF'
+          strokeColor: '#2F80ED'
+      - id: scaler
+        label: |-
+          0〜1変換
+          raw logSのAUC歪みを修正
+        type: operator
+        bounds:
+          x: 70
+          'y': 620
+          width: 210
+          height: 90
+        style:
+          fontSize: 15
+      - id: initial
+        label: |-
+          共通の初期10分子
+          全手法・全seedで固定
+        type: input
+        bounds:
+          x: 370
+          'y': 155
+          width: 220
+          height: 95
+        style:
+          fontSize: 16
+      - id: graph_ops
+        label: |-
+          Graph GA操作
+          選択・交叉・突然変異
+        type: graph
+        bounds:
+          x: 370
+          'y': 315
+          width: 220
+          height: 95
+        style:
+          fontSize: 16
+      - id: molfilter
+        label: |-
+          MolFilter
+          Glaxo / PAINS /
+          SureChEMBL
+        type: gate
+        bounds:
+          x: 370
+          'y': 470
+          width: 220
+          height: 105
+        style:
+          fontSize: 15
+          fillColor: '#FFF8E7'
+          strokeColor: '#F2994A'
+      - id: pool
+        label: |-
+          候補プール
+          最大約350分子
+        type: queue
+        bounds:
+          x: 370
+          'y': 635
+          width: 220
+          height: 85
+        style:
+          fontSize: 16
+      - id: fp_bank
+        label: |-
+          6種Fingerprint Bank
+          SMILES単位キャッシュ
+        type: vector_store
+        bounds:
+          x: 680
+          'y': 155
+          width: 240
+          height: 95
+        style:
+          fontSize: 16
+      - id: gps
+        label: |-
+          6個のGP代理モデル
+          EI＋不確実性
+          重みを逐次更新
+        type: agent
+        bounds:
+          x: 680
+          'y': 315
+          width: 240
+          height: 110
+        style:
+          fontSize: 16
+          fillColor: '#F1ECFF'
+          strokeColor: '#7C3AED'
+      - id: clamp
+        label: |-
+          CLAMP critic
+          テキスト–分子整合
+          今回はOFF
+        type: llm
+        bounds:
+          x: 680
+          'y': 480
+          width: 240
+          height: 105
+        style:
+          fontSize: 16
+          fillColor: '#F8FAFC'
+          strokeColor: '#94A3B8'
+          fontColor: '#64748B'
+      - id: rerank
+        label: |-
+          多様性再ランキング
+          0.85×EI順位
+          ＋0.15×新規性
+        type: attention
+        bounds:
+          x: 680
+          'y': 640
+          width: 240
+          height: 105
+        style:
+          fontSize: 16
+          fillColor: '#E8F8F5'
+          strokeColor: '#00A6A6'
+          bold: true
+      - id: ad_gate
+        label: |-
+          ADゲート
+          類似度・MW・LogP
+          学習外を減点
+        type: gate
+        bounds:
+          x: 1010
+          'y': 155
+          width: 220
+          height: 105
+        style:
+          fontSize: 16
+      - id: ledger
+        label: |-
+          oracle_calls.jsonl
+          1 callごとの監査台帳
+        type: document
+        bounds:
+          x: 1010
+          'y': 315
+          width: 220
+          height: 90
+        style:
+          fontSize: 15
+      - id: checkpoint
+        label: |-
+          state.pkl
+          RNG・GP重み・候補を保存
+        type: memory
+        bounds:
+          x: 1010
+          'y': 465
+          width: 220
+          height: 95
+        style:
+          fontSize: 15
+      - id: monitor
+        label: |-
+          ResourceMonitor
+          時間・RSS・swap
+        type: tool
+        bounds:
+          x: 1010
+          'y': 620
+          width: 220
+          height: 90
+        style:
+          fontSize: 15
+      - id: budget
+        label: |-
+          1,000 oracle calls
+          seed 0〜4
+        type: terminal
+        bounds:
+          x: 1320
+          'y': 155
+          width: 210
+          height: 90
+        style:
+          fontSize: 17
+          bold: true
+      - id: metrics
+        label: |-
+          PMO Top-10 AUC
+          Top-10平均・多様性
+          AD内率
+        type: output
+        bounds:
+          x: 1320
+          'y': 315
+          width: 210
+          height: 105
+        style:
+          fontSize: 16
+      - id: aggregate
+        label: |-
+          5 seeds集計
+          平均 ± 標準偏差
+        type: matrix
+        bounds:
+          x: 1320
+          'y': 480
+          width: 210
+          height: 90
+        style:
+          fontSize: 16
+      - id: article
+        label: |-
+          Markdown＋draw.io
+          再現条件・限界・結論
+        type: document
+        bounds:
+          x: 1320
+          'y': 635
+          width: 210
+          height: 95
+        style:
+          fontSize: 16
+          fillColor: '#EAF7EE'
+          strokeColor: '#27AE60'
+    edges:
+      - id: dep_e1
+        from: aqsoldb
+        to: features
+        type: data
+      - id: dep_e2
+        from: features
+        to: oracle
+        type: data
+      - id: dep_e3
+        from: oracle
+        to: scaler
+        type: primary
+      - id: dep_e4
+        from: initial
+        to: graph_ops
+        type: data
+      - id: dep_e5
+        from: graph_ops
+        to: molfilter
+        type: primary
+      - id: dep_e6
+        from: molfilter
+        to: pool
+        type: primary
+      - id: dep_e7
+        from: pool
+        to: fp_bank
+        type: primary
+        waypoints:
+          - x: 630
+            'y': 680
+          - x: 630
+            'y': 205
+      - id: dep_e8
+        from: fp_bank
+        to: gps
+        type: data
+      - id: dep_e9
+        from: gps
+        to: rerank
+        label: EI順位
+        type: primary
+        waypoints:
+          - x: 950
+            'y': 370
+          - x: 950
+            'y': 692
+      - id: dep_e10
+        from: clamp
+        to: rerank
+        label: OFF / 診断対象
+        type: data
+        style:
+          strokeColor: '#94A3B8'
+      - id: dep_e11
+        from: pool
+        to: rerank
+        label: 分子間距離
+        type: data
+      - id: dep_e12
+        from: rerank
+        to: ad_gate
+        label: 1分子を選択
+        type: primary
+        waypoints:
+          - x: 970
+            'y': 692
+          - x: 970
+            'y': 208
+      - id: dep_e14
+        from: ad_gate
+        to: ledger
+        label: 評価記録
+        type: data
+      - id: dep_e15
+        from: ledger
+        to: gps
+        label: 観測で更新
+        type: data
+      - id: dep_e16
+        from: gps
+        to: checkpoint
+        label: 状態保存
+        type: data
+      - id: dep_e17
+        from: ledger
+        to: budget
+        label: call数
+        type: primary
+        waypoints:
+          - x: 1270
+            'y': 360
+          - x: 1270
+            'y': 200
+      - id: dep_e18
+        from: budget
+        to: metrics
+        type: primary
+      - id: dep_e19
+        from: metrics
+        to: aggregate
+        type: primary
+      - id: dep_e20
+        from: aggregate
+        to: article
+        type: primary
+      - id: dep_e21
+        from: monitor
+        to: aggregate
+        label: 資源量
+        type: data
+        waypoints:
+          - x: 1260
+            'y': 665
+          - x: 1260
+            'y': 525
+    modules: []
+  - id: diagnosis
+    name: 03_診断とアブレーション
+    meta:
+      title: なぜそのままのMolLIBRA-Gでは伸びなかったのか
+      description: raw logS、CLAMP相関、GP重み崩壊、ADゲートを切り分けた診断。
+      theme: tech-blue
+      layout: horizontal
+      canvas: 1600x900
+    nodes:
+      - id: dia_title
+        label: 失敗を「モデルが弱い」で終わらせず、4つの原因へ分解
+        type: text
+        bounds:
+          x: 60
+          'y': 38
+          width: 1480
+          height: 52
+        style:
+          fontSize: 28
+          bold: true
+          fontColor: '#172033'
+          align: left
+      - id: raw
+        label: |-
+          ① スコア尺度
+          AqSolDBの89.4%が負値
+          raw logSをPMO AUCへ入れると
+          仮想0点から積分され評価が歪む
+        type: service
+        bounds:
+          x: 70
+          'y': 150
+          width: 330
+          height: 180
+        style:
+          fillColor: '#FFF3E0'
+          strokeColor: '#F2994A'
+          fontSize: 17
+      - id: clamp_corr
+        label: |-
+          ② CLAMPの整合性
+          溶解度との相関中央値 −0.0168
+          |ρ| &lt; 0.05 が64.2%
+          後半はほぼランダムな補助信号
+        type: service
+        bounds:
+          x: 450
+          'y': 150
+          width: 330
+          height: 180
+        style:
+          fillColor: '#F1ECFF'
+          strokeColor: '#7C3AED'
+          fontSize: 17
+      - id: gp_collapse
+        label: |-
+          ③ GP重み崩壊
+          call 80でAvalonへ99.9%以上集中
+          他のFingerprint criticが消え
+          多面的な探索が回復不能
+        type: service
+        bounds:
+          x: 830
+          'y': 150
+          width: 330
+          height: 180
+        style:
+          fillColor: '#FFE9EC'
+          strokeColor: '#EB5757'
+          fontSize: 17
+      - id: gate_check
+        label: |-
+          ④ ADゲート
+          exact-trainingペナルティは
+          Graph GAの方が多かった
+          MolLIBRA-G敗北の主因ではない
+        type: service
+        bounds:
+          x: 1210
+          'y': 150
+          width: 320
+          height: 180
+        style:
+          fillColor: '#EAF7EE'
+          strokeColor: '#27AE60'
+          fontSize: 17
+      - id: normalize
+        label: |-
+          全手法共通で
+          0〜1 utilityへ変換
+        type: operator
+        bounds:
+          x: 120
+          'y': 430
+          width: 250
+          height: 90
+        style:
+          fillColor: '#EAF3FF'
+          strokeColor: '#2F80ED'
+          fontSize: 17
+          bold: true
+      - id: remove_clamp
+        label: |-
+          CLAMPあり／なしを
+          同一条件で比較
+        type: operator
+        bounds:
+          x: 485
+          'y': 430
+          width: 250
+          height: 90
+        style:
+          fillColor: '#EAF3FF'
+          strokeColor: '#2F80ED'
+          fontSize: 17
+          bold: true
+      - id: no_ad
+        label: |-
+          ADペナルティなしを
+          3手法で比較
+        type: operator
+        bounds:
+          x: 850
+          'y': 430
+          width: 250
+          height: 90
+        style:
+          fillColor: '#EAF3FF'
+          strokeColor: '#2F80ED'
+          fontSize: 17
+          bold: true
+      - id: diagnostic_log
+        label: |-
+          rho・6 GP重み・選択critic・
+          RSS・swapを10 callsごとに保存
+        type: document
+        bounds:
+          x: 1215
+          'y': 430
+          width: 280
+          height: 90
+        style:
+          fillColor: '#F8FAFC'
+          strokeColor: '#64748B'
+          fontSize: 15
+      - id: ab_graph
+        label: |-
+          Graph GA
+          AUC 0.8150
+          多様性 0.5784
+        type: service
+        bounds:
+          x: 75
+          'y': 640
+          width: 270
+          height: 125
+        style:
+          fillColor: '#EAF7EE'
+          strokeColor: '#27AE60'
+          fontSize: 18
+      - id: ab_sp
+        label: |-
+          SP-GA
+          AUC 0.8124
+          多様性 0.7159
+        type: service
+        bounds:
+          x: 385
+          'y': 640
+          width: 270
+          height: 125
+        style:
+          fillColor: '#E8F8F5'
+          strokeColor: '#00A6A6'
+          fontSize: 18
+      - id: ab_mol_on
+        label: |-
+          MolLIBRA-G＋CLAMP
+          AUC 0.7595
+          多様性 0.2422
+        type: service
+        bounds:
+          x: 695
+          'y': 640
+          width: 270
+          height: 125
+        style:
+          fillColor: '#FFE9EC'
+          strokeColor: '#EB5757'
+          fontSize: 18
+      - id: ab_mol_off
+        label: |-
+          MolLIBRA-G−CLAMP
+          AUC 0.7772
+          多様性 0.3498
+        type: service
+        bounds:
+          x: 1005
+          'y': 640
+          width: 270
+          height: 125
+        style:
+          fillColor: '#FFF8E7'
+          strokeColor: '#F2994A'
+          fontSize: 18
+      - id: diag_decision
+        label: |-
+          次の一手
+          CLAMPなしを土台に
+          多様性だけを追加して因果を分離
+        type: decision
+        bounds:
+          x: 1310
+          'y': 625
+          width: 230
+          height: 155
+        style:
+          fillColor: '#EAF3FF'
+          strokeColor: '#2F80ED'
+          fontSize: 16
+          bold: true
+    edges:
+      - id: dia_e1
+        from: raw
+        to: normalize
+        type: primary
+      - id: dia_e2
+        from: clamp_corr
+        to: remove_clamp
+        type: primary
+      - id: dia_e3
+        from: gp_collapse
+        to: diagnostic_log
+        type: data
+      - id: dia_e4
+        from: gate_check
+        to: no_ad
+        type: primary
+      - id: dia_e5
+        from: normalize
+        to: ab_graph
+        type: data
+      - id: dia_e6
+        from: normalize
+        to: ab_sp
+        type: data
+      - id: dia_e7
+        from: remove_clamp
+        to: ab_mol_off
+        type: primary
+      - id: dia_e8
+        from: no_ad
+        to: ab_mol_on
+        label: 改善せず
+        type: data
+      - id: dia_e9
+        from: ab_mol_off
+        to: diag_decision
+        label: 採用
+        type: primary
+      - id: dia_e10
+        from: ab_graph
+        to: diag_decision
+        label: 強い比較対象
+        type: data
+    modules: []
+  - id: algorithm
+    name: 04_多様性アルゴリズム
+    meta:
+      title: 多様性付きMolLIBRA-G-liteの1反復
+      description: EI順位と候補プール内の新規性を合成し、1分子ずつ選ぶ仕組み。
+      theme: tech-blue
+      layout: horizontal
+      canvas: 1600x900
+    nodes:
+      - id: alg_title
+        label: 「高スコアだけ」から「高スコアかつ違う形」へ候補順序を変更
+        type: text
+        bounds:
+          x: 60
+          'y': 35
+          width: 1480
+          height: 52
+        style:
+          fontSize: 28
+          bold: true
+          fontColor: '#172033'
+          align: left
+      - id: candidate_header
+        label: ① 候補を作る
+        type: service
+        bounds:
+          x: 60
+          'y': 105
+          width: 240
+          height: 42
+        style:
+          fillColor: '#E6F7FB'
+          strokeColor: '#38BDF8'
+          fontSize: 16
+          bold: true
+      - id: score_header
+        label: ② 候補を評価する
+        type: service
+        bounds:
+          x: 395
+          'y': 105
+          width: 910
+          height: 42
+        style:
+          fillColor: '#F1ECFF'
+          strokeColor: '#8B5CF6'
+          fontSize: 16
+          bold: true
+      - id: select_header
+        label: ③ 選んで学習する
+        type: service
+        bounds:
+          x: 1340
+          'y': 105
+          width: 220
+          height: 42
+        style:
+          fillColor: '#EAF7EE'
+          strokeColor: '#27AE60'
+          fontSize: 16
+          bold: true
+      - id: elite
+        label: |-
+          現在の上位分子
+          elites
+        type: input
+        bounds:
+          x: 75
+          'y': 170
+          width: 210
+          height: 85
+        style:
+          fontSize: 17
+      - id: mutate
+        label: |-
+          Graph GA
+          交叉＋突然変異
+        type: graph
+        bounds:
+          x: 75
+          'y': 330
+          width: 210
+          height: 95
+        style:
+          fontSize: 17
+      - id: cand_pool
+        label: |-
+          フィルター済み候補
+          最大約350
+        type: queue
+        bounds:
+          x: 75
+          'y': 505
+          width: 210
+          height: 90
+        style:
+          fontSize: 17
+      - id: fp6
+        label: |-
+          6種Fingerprint
+          Morgan / Avalon など
+        type: feature
+        bounds:
+          x: 410
+          'y': 145
+          width: 235
+          height: 95
+        style:
+          fontSize: 16
+      - id: ei
+        label: |-
+          6個のGP
+          Expected Improvement
+          → rank01(EI)
+        type: agent
+        bounds:
+          x: 410
+          'y': 300
+          width: 235
+          height: 115
+        style:
+          fontSize: 16
+          fillColor: '#F1ECFF'
+          strokeColor: '#7C3AED'
+      - id: isolation
+        label: |-
+          pool_isolation
+          最も近い候補との距離
+        type: matrix
+        bounds:
+          x: 730
+          'y': 145
+          width: 235
+          height: 95
+        style:
+          fontSize: 16
+      - id: selected_dist
+        label: |-
+          selected_distance
+          既選択集合との距離
+        type: matrix
+        bounds:
+          x: 730
+          'y': 300
+          width: 235
+          height: 95
+        style:
+          fontSize: 16
+      - id: novelty
+        label: |-
+          novelty = 0.5 × isolation
+          ＋ 0.5 × selected_distance
+        type: operator
+        bounds:
+          x: 730
+          'y': 475
+          width: 235
+          height: 95
+        style:
+          fontSize: 16
+          fillColor: '#E8F8F5'
+          strokeColor: '#00A6A6'
+      - id: formula
+        label: |-
+          最終取得値
+          0.85 × rank01(EI)
+          ＋ 0.15 × novelty
+        type: formula
+        bounds:
+          x: 1020
+          'y': 270
+          width: 270
+          height: 135
+        style:
+          fontSize: 19
+          fillColor: '#EAF3FF'
+          strokeColor: '#2F80ED'
+          bold: true
+      - id: choose
+        label: |-
+          最大値の1分子を選択
+          CLAMP分岐はOFF
+        type: decision
+        bounds:
+          x: 1360
+          'y': 150
+          width: 190
+          height: 115
+        style:
+          fontSize: 16
+      - id: oracle_eval
+        label: |-
+          AqSolDBオラクル
+          ＋ full AD gate
+        type: output
+        bounds:
+          x: 1360
+          'y': 335
+          width: 190
+          height: 95
+        style:
+          fontSize: 16
+      - id: gp_update
+        label: |-
+          GPを更新
+          重み・候補・RNG保存
+        type: memory
+        bounds:
+          x: 1360
+          'y': 505
+          width: 190
+          height: 100
+        style:
+          fontSize: 15
+      - id: complexity
+        label: |-
+          実装上の高速化
+          全履歴を毎回比較：O(n³)
+          最近傍類似度を増分更新：O(n²)
+          13テスト＋30-call smoke合格
+        type: service
+        bounds:
+          x: 420
+          'y': 700
+          width: 560
+          height: 125
+        style:
+          fillColor: '#FFF8E7'
+          strokeColor: '#F2994A'
+          fontSize: 17
+      - id: limitation
+        label: |-
+          限界
+          取得時の新規性は増えるが、最終Top-10を集合として制約しない。
+          後半に似た高得点分子が並ぶと多様性は再び低下する。
+        type: service
+        bounds:
+          x: 1040
+          'y': 690
+          width: 500
+          height: 135
+        style:
+          fillColor: '#FFE9EC'
+          strokeColor: '#EB5757'
+          fontSize: 17
+    edges:
+      - id: alg_e1
+        from: elite
+        to: mutate
+        type: primary
+      - id: alg_e2
+        from: mutate
+        to: cand_pool
+        type: primary
+      - id: alg_e3
+        from: cand_pool
+        to: fp6
+        type: primary
+        waypoints:
+          - x: 350
+            'y': 550
+          - x: 350
+            'y': 192
+      - id: alg_e4
+        from: fp6
+        to: ei
+        type: primary
+      - id: alg_e5
+        from: cand_pool
+        to: isolation
+        type: data
+        waypoints:
+          - x: 350
+            'y': 640
+          - x: 990
+            'y': 640
+          - x: 990
+            'y': 192
+      - id: alg_e6
+        from: isolation
+        to: selected_dist
+        type: primary
+      - id: alg_e8
+        from: selected_dist
+        to: novelty
+        type: primary
+      - id: alg_e9
+        from: ei
+        to: formula
+        label: exploitation
+        type: primary
+        waypoints:
+          - x: 680
+            'y': 357
+          - x: 680
+            'y': 260
+          - x: 990
+            'y': 260
+      - id: alg_e10
+        from: novelty
+        to: formula
+        label: diversity
+        type: data
+        waypoints:
+          - x: 990
+            'y': 522
+          - x: 990
+            'y': 425
+      - id: alg_e11
+        from: formula
+        to: choose
+        type: primary
+      - id: alg_e12
+        from: choose
+        to: oracle_eval
+        type: primary
+      - id: alg_e13
+        from: oracle_eval
+        to: gp_update
+        type: primary
+    modules: []
+  - id: seeds
+    name: 05_5seeds結果
+    meta:
+      title: 5 seedsで見えた平均改善と不安定性
+      description: 各seedのTop-10 AUC、多様性、実行時間を同一条件で比較。
+      theme: tech-blue
+      layout: horizontal
+      canvas: 1600x900
+    nodes:
+      - id: seed_title
+        label: 5回すべて完走：平均だけを見ると良いが、seedごとの探索先は大きく違う
+        type: text
+        bounds:
+          x: 60
+          'y': 35
+          width: 1480
+          height: 52
+        style:
+          fontSize: 28
+          bold: true
+          fontColor: '#172033'
+          align: left
+      - id: seed0
+        label: |-
+          seed 0
+          AUC 0.8337
+          Top-10 0.8983
+          多様性 0.0986
+          88.4 min
+        type: service
+        bounds:
+          x: 60
+          'y': 140
+          width: 270
+          height: 180
+        style:
+          fillColor: '#FFE9EC'
+          strokeColor: '#EB5757'
+          fontSize: 18
+      - id: seed1
+        label: |-
+          seed 1
+          AUC 0.7977
+          Top-10 0.8711
+          多様性 0.5414
+          62.3 min
+        type: service
+        bounds:
+          x: 365
+          'y': 140
+          width: 270
+          height: 180
+        style:
+          fillColor: '#E8F8F5'
+          strokeColor: '#00A6A6'
+          fontSize: 18
+      - id: seed2
+        label: |-
+          seed 2
+          AUC 0.8432
+          Top-10 0.8952
+          多様性 0.6109
+          140.0 min
+        type: service
+        bounds:
+          x: 670
+          'y': 140
+          width: 270
+          height: 180
+        style:
+          fillColor: '#EAF7EE'
+          strokeColor: '#27AE60'
+          fontSize: 18
+          bold: true
+      - id: seed3
+        label: |-
+          seed 3
+          AUC 0.7752
+          Top-10 0.8199
+          多様性 0.3633
+          172.8 min
+        type: service
+        bounds:
+          x: 975
+          'y': 140
+          width: 270
+          height: 180
+        style:
+          fillColor: '#FFF8E7'
+          strokeColor: '#F2994A'
+          fontSize: 18
+      - id: seed4
+        label: |-
+          seed 4
+          AUC 0.7371
+          Top-10 0.7982
+          多様性 0.4103
+          85.1 min
+        type: service
+        bounds:
+          x: 1280
+          'y': 140
+          width: 270
+          height: 180
+        style:
+          fillColor: '#FFF3E0'
+          strokeColor: '#F2994A'
+          fontSize: 18
+      - id: auc_avg
+        label: |-
+          AUC平均
+          0.7974 ± 0.0434
+          範囲 0.7371〜0.8432
+        type: service
+        bounds:
+          x: 110
+          'y': 440
+          width: 390
+          height: 130
+        style:
+          fillColor: '#EAF3FF'
+          strokeColor: '#2F80ED'
+          fontSize: 21
+          bold: true
+      - id: div_avg
+        label: |-
+          多様性平均
+          0.4049 ± 0.1979
+          範囲 0.0986〜0.6109
+        type: service
+        bounds:
+          x: 605
+          'y': 440
+          width: 390
+          height: 130
+        style:
+          fillColor: '#F1ECFF'
+          strokeColor: '#7C3AED'
+          fontSize: 21
+          bold: true
+      - id: resource_avg
+        label: |-
+          計算資源
+          最大RSS平均 0.97 GiB
+          CPUのみ・逐次実行
+        type: service
+        bounds:
+          x: 1100
+          'y': 440
+          width: 390
+          height: 130
+        style:
+          fillColor: '#EAF7EE'
+          strokeColor: '#27AE60'
+          fontSize: 20
+      - id: late_collapse
+        label: |-
+          seed 0の教訓
+          772 calls時点の多様性 0.4165
+          → 最終Top-10では 0.0986
+          後半の高得点クラスター集中を防げなかった
+        type: service
+        bounds:
+          x: 160
+          'y': 680
+          width: 520
+          height: 135
+        style:
+          fillColor: '#FFE9EC'
+          strokeColor: '#EB5757'
+          fontSize: 17
+      - id: seed_variance
+        label: |-
+          正式な読み方
+          平均改善は確認できるが標準偏差が大きい。
+          多様性制御の成否が乱数系列に強く依存している。
+        type: decision
+        bounds:
+          x: 850
+          'y': 665
+          width: 580
+          height: 160
+        style:
+          fillColor: '#FFF8E7'
+          strokeColor: '#F2994A'
+          fontSize: 18
+          bold: true
+    edges:
+      - id: seed_e1
+        from: seed0
+        to: auc_avg
+        type: data
+      - id: seed_e2
+        from: seed1
+        to: auc_avg
+        type: data
+      - id: seed_e3
+        from: seed2
+        to: div_avg
+        type: data
+      - id: seed_e4
+        from: seed3
+        to: div_avg
+        type: data
+      - id: seed_e5
+        from: seed4
+        to: resource_avg
+        type: data
+      - id: seed_e6
+        from: auc_avg
+        to: late_collapse
+        type: data
+      - id: seed_e7
+        from: div_avg
+        to: seed_variance
+        type: primary
+      - id: seed_e8
+        from: late_collapse
+        to: seed_variance
+        label: 不安定性
+        type: primary
+    modules: []
+  - id: conclusion
+    name: 06_比較と次の実験
+    meta:
+      title: 何が分かり、次に何を変えるべきか
+      description: 4手法の比較、判定、優先順位付き改善計画。
+      theme: tech-blue
+      layout: horizontal
+      canvas: 1600x900
+    nodes:
+      - id: con_title
+        label: 結論：多様性を「取得値」へ足すだけでは、最終集合の多様性を保証できない
+        type: text
+        bounds:
+          x: 60
+          'y': 35
+          width: 1480
+          height: 52
+        style:
+          fontSize: 28
+          bold: true
+          fontColor: '#172033'
+          align: left
+      - id: cmp_original
+        label: |-
+          元のMolLIBRA-G
+          CLAMPあり・seed 0
+          AUC 0.7595
+          多様性 0.2422
+        type: service
+        bounds:
+          x: 70
+          'y': 145
+          width: 300
+          height: 150
+        style:
+          fillColor: '#F8FAFC'
+          strokeColor: '#94A3B8'
+          fontSize: 17
+      - id: cmp_off
+        label: |-
+          CLAMPなし
+          seed 0
+          AUC 0.7772
+          多様性 0.3498
+        type: service
+        bounds:
+          x: 450
+          'y': 145
+          width: 300
+          height: 150
+        style:
+          fillColor: '#FFF8E7'
+          strokeColor: '#F2994A'
+          fontSize: 17
+      - id: cmp_div
+        label: |-
+          多様性付き
+          5 seeds平均
+          AUC 0.7974 ± 0.0434
+          多様性 0.4049 ± 0.1979
+        type: service
+        bounds:
+          x: 830
+          'y': 145
+          width: 330
+          height: 150
+        style:
+          fillColor: '#EAF3FF'
+          strokeColor: '#2F80ED'
+          fontSize: 17
+          bold: true
+      - id: cmp_graph
+        label: |-
+          Graph GA
+          seed 0
+          AUC 0.8150
+          多様性 0.5784
+        type: service
+        bounds:
+          x: 1240
+          'y': 145
+          width: 290
+          height: 150
+        style:
+          fillColor: '#EAF7EE'
+          strokeColor: '#27AE60'
+          fontSize: 17
+      - id: verdict_partial
+        label: |-
+          部分成功
+          ✓ 元モデルより平均AUC・多様性が上昇
+          ✓ CPU約1 GiBで実行可能
+          ✗ seed依存が大きい
+          ✗ Graph GAへ平均で未到達
+        type: decision
+        bounds:
+          x: 535
+          'y': 390
+          width: 530
+          height: 180
+        style:
+          fillColor: '#FFF3E0'
+          strokeColor: '#F2994A'
+          fontSize: 18
+          bold: true
+      - id: next_archive
+        label: |-
+          優先1：明示的な多様性アーカイブ
+          高得点でも既存Top-Kに近すぎれば保留
+          最終集合そのものへ距離制約をかける
+        type: service
+        bounds:
+          x: 70
+          'y': 675
+          width: 340
+          height: 125
+        style:
+          fillColor: '#EAF3FF'
+          strokeColor: '#2F80ED'
+          fontSize: 16
+          bold: true
+      - id: next_dpp
+        label: |-
+          優先2：Batch選択
+          MaxMin / DPP / Paretoで
+          スコア×多様性を集合最適化
+        type: service
+        bounds:
+          x: 445
+          'y': 675
+          width: 340
+          height: 125
+        style:
+          fillColor: '#E8F8F5'
+          strokeColor: '#00A6A6'
+          fontSize: 16
+      - id: next_weight
+        label: |-
+          優先3：動的λ＋GP崩壊対策
+          後半ほど多様性重みを上げる
+          GP重みにfloor / entropy正則化
+        type: service
+        bounds:
+          x: 820
+          'y': 675
+          width: 340
+          height: 125
+        style:
+          fillColor: '#F1ECFF'
+          strokeColor: '#7C3AED'
+          fontSize: 16
+      - id: next_baseline
+        label: |-
+          優先4：公平な比較
+          Graph GA・CLAMPなしも5 seeds
+          paired seed差＋信頼区間を算出
+        type: service
+        bounds:
+          x: 1195
+          'y': 675
+          width: 340
+          height: 125
+        style:
+          fillColor: '#EAF7EE'
+          strokeColor: '#27AE60'
+          fontSize: 16
+      - id: caution
+        label: 現比較の制約：Graph GAとCLAMPなしはseed 0のみ。多様性付き5 seedsとの差は記述的比較。
+        type: text
+        bounds:
+          x: 310
+          'y': 835
+          width: 980
+          height: 34
+        style:
+          fontSize: 14
+          fontColor: '#56657A'
+          align: center
+    edges:
+      - id: con_e1
+        from: cmp_original
+        to: cmp_off
+        label: CLAMPを外す
+        type: primary
+      - id: con_e2
+        from: cmp_off
+        to: cmp_div
+        label: λ=0.15
+        type: primary
+      - id: con_e3
+        from: cmp_div
+        to: cmp_graph
+        label: まだ未到達
+        type: data
+      - id: con_e4
+        from: cmp_div
+        to: verdict_partial
+        label: 5 seeds
+        type: primary
+      - id: con_e5
+        from: cmp_graph
+        to: verdict_partial
+        label: 強い基準
+        type: data
+      - id: con_e6
+        from: verdict_partial
+        to: next_archive
+        type: primary
+      - id: con_e7
+        from: verdict_partial
+        to: next_dpp
+        type: primary
+      - id: con_e8
+        from: verdict_partial
+        to: next_weight
+        type: primary
+      - id: con_e9
+        from: verdict_partial
+        to: next_baseline
+        type: primary
+    modules: []
+  - id: stability
+    name: 07_出力安定化計画
+    meta:
+      title: Stable v1 — 後半の類似集中とGP一極化をどう防ぐか
+      description: 明示的アーカイブ、動的多様性係数、回復可能なGP混合、二重出力と5-seed評価ゲート。
+      theme: tech-blue
+      layout: horizontal
+      canvas: 1600x900
+    nodes:
+      - id: st_title
+        label: Stable v1：平均点を追う前に「どのseedでも壊れにくい出力」を作る
+        type: text
+        bounds:
+          x: 60
+          'y': 32
+          width: 1480
+          height: 50
+        style:
+          fontSize: 28
+          bold: true
+          fontColor: '#172033'
+          align: left
+      - id: st_subtitle
+        label: 既存5-seed結果は固定｜CLAMPなしで安定化要因だけを検証｜公式PMO指標は変更しない
+        type: text
+        bounds:
+          x: 62
+          'y': 84
+          width: 1400
+          height: 32
+        style:
+          fontSize: 16
+          fontColor: '#56657A'
+          align: left
+      - id: st_problem_late
+        label: |-
+          失敗① 後半崩壊
+          seed 0：772 callsで 0.4165
+          → 最終多様性 0.0986
+        type: service
+        bounds:
+          x: 500
+          'y': 145
+          width: 300
+          height: 125
+        style:
+          fillColor: '#FFE9EC'
+          strokeColor: '#EB5757'
+          fontSize: 17
+      - id: st_problem_final
+        label: |-
+          失敗② 最終集合を未制約
+          取得時のnoveltyだけでは
+          Top-10の類似集中を防げない
+        type: service
+        bounds:
+          x: 70
+          'y': 145
+          width: 380
+          height: 125
+        style:
+          fillColor: '#FFF3E0'
+          strokeColor: '#F2994A'
+          fontSize: 17
+      - id: st_problem_gp
+        label: |-
+          失敗③ GP重みの不可逆化
+          call 80でAvalonへ99.9%以上
+          他の5 criticが回復できない
+        type: service
+        bounds:
+          x: 850
+          'y': 145
+          width: 300
+          height: 125
+        style:
+          fillColor: '#F1ECFF'
+          strokeColor: '#7C3AED'
+          fontSize: 17
+      - id: st_goal
+        label: |-
+          安定化の合格像
+          全seedで公式Top-10多様性 ≥ 0.35
+          AUCを実質的に落とさない
+        type: decision
+        bounds:
+          x: 1200
+          'y': 145
+          width: 330
+          height: 125
+        style:
+          fillColor: '#EAF7EE'
+          strokeColor: '#27AE60'
+          fontSize: 17
+          bold: true
+      - id: st_archive
+        label: |-
+          介入1：Score-first多様性アーカイブ
+          観測上位100件から構築
+          最小Tanimoto距離 0.35を優先
+          noveltyの50%をarchive距離にする
+        type: service
+        bounds:
+          x: 70
+          'y': 345
+          width: 380
+          height: 155
+        style:
+          fillColor: '#E8F8F5'
+          strokeColor: '#00A6A6'
+          fontSize: 17
+          bold: true
+      - id: st_lambda
+        label: |-
+          介入2：動的 λ
+          0.10 → 0.35
+          二次曲線で後半ほど強化
+          序盤の活用は残す
+        type: service
+        bounds:
+          x: 500
+          'y': 345
+          width: 300
+          height: 155
+        style:
+          fillColor: '#EAF3FF'
+          strokeColor: '#2F80ED'
+          fontSize: 17
+      - id: st_gp
+        label: |-
+          介入3：回復可能なGP混合
+          temperature 1.5
+          各critic floor 0.025
+          6 criticの15%を必ず残す
+        type: service
+        bounds:
+          x: 850
+          'y': 345
+          width: 300
+          height: 155
+        style:
+          fillColor: '#F1ECFF'
+          strokeColor: '#7C3AED'
+          fontSize: 17
+      - id: st_dual
+        label: |-
+          二重出力：役割を混ぜない
+          公式：score順Top-10＋AUC
+          応用：score-aware多様性Top-10
+          archiveを公式値と呼ばない
+        type: decision
+        bounds:
+          x: 1200
+          'y': 345
+          width: 330
+          height: 155
+        style:
+          fillColor: '#FFF8E7'
+          strokeColor: '#F2994A'
+          fontSize: 17
+          bold: true
+      - id: st_tests
+        label: |-
+          ① 実装検証
+          18 tests合格
+          既存結果は未変更
+        type: terminal
+        bounds:
+          x: 60
+          'y': 625
+          width: 220
+          height: 105
+        style:
+          fillColor: '#F8FAFC'
+          strokeColor: '#64748B'
+          fontSize: 16
+      - id: st_smoke
+        label: |-
+          ② 12-call smoke合格
+          公式多様性 0.8425
+          archive 0.8621
+          max GP重み 0.2281
+        type: service
+        bounds:
+          x: 320
+          'y': 615
+          width: 260
+          height: 125
+        style:
+          fillColor: '#EAF7EE'
+          strokeColor: '#27AE60'
+          fontSize: 16
+      - id: st_seed0
+        label: |-
+          ③ seed 0
+          1,000 calls
+          本実験を実行
+        type: process
+        bounds:
+          x: 620
+          'y': 625
+          width: 220
+          height: 105
+        style:
+          fillColor: '#EAF3FF'
+          strokeColor: '#2F80ED'
+          fontSize: 17
+          bold: true
+      - id: st_fiveseed
+        label: |-
+          ④ seeds 0〜4
+          同じ初期10分子
+          paired比較
+        type: matrix
+        bounds:
+          x: 880
+          'y': 625
+          width: 220
+          height: 105
+        style:
+          fillColor: '#E8F8F5'
+          strokeColor: '#00A6A6'
+          fontSize: 16
+      - id: st_gate
+        label: |-
+          正式判定ゲート
+          ✓ 各seedの公式多様性 ≥ 0.35
+          ✓ AUC：0.7974 ± 0.0434から実質劣化なし
+          ✓ GP重み &gt;0.999 の持続崩壊なし
+          ✓ 1,000 unique calls・full AD契約を維持
+        type: decision
+        bounds:
+          x: 1140
+          'y': 595
+          width: 400
+          height: 165
+        style:
+          fillColor: '#EAF7EE'
+          strokeColor: '#27AE60'
+          fontSize: 16
+          bold: true
+      - id: st_note
+        label: smokeのAUC 0.3307は12 callsの統合確認値であり、ベンチマーク性能として比較しない。CLAMPは別アブレーションで扱う。
+        type: text
+        bounds:
+          x: 200
+          'y': 820
+          width: 1200
+          height: 40
+        style:
+          fontSize: 14
+          fontColor: '#56657A'
+          align: center
+    edges:
+      - id: st_e1
+        from: st_problem_late
+        to: st_lambda
+        type: primary
+      - id: st_e2
+        from: st_problem_final
+        to: st_archive
+        type: primary
+      - id: st_e3
+        from: st_problem_gp
+        to: st_gp
+        type: primary
+      - id: st_e4
+        from: st_goal
+        to: st_dual
+        label: 評価を分離
+        type: data
+      - id: st_e8
+        from: st_tests
+        to: st_smoke
+        type: primary
+      - id: st_e9
+        from: st_smoke
+        to: st_seed0
+        type: primary
+      - id: st_e10
+        from: st_seed0
+        to: st_fiveseed
+        type: primary
+      - id: st_e11
+        from: st_fiveseed
+        to: st_gate
+        type: primary
+    modules: []
+links:
+  - from:
+      pageId: overview
+      objectId: diverse
+    to:
+      pageId: algorithm
+      objectId: formula
+  - from:
+      pageId: overview
+      objectId: verdict
+    to:
+      pageId: conclusion
+      objectId: verdict_partial
+  - from:
+      pageId: dependencies
+      objectId: clamp
+    to:
+      pageId: diagnosis
+      objectId: clamp_corr
+  - from:
+      pageId: diagnosis
+      objectId: diag_decision
+    to:
+      pageId: algorithm
+      objectId: formula
+  - from:
+      pageId: algorithm
+      objectId: limitation
+    to:
+      pageId: seeds
+      objectId: late_collapse
+  - from:
+      pageId: seeds
+      objectId: seed_variance
+    to:
+      pageId: conclusion
+      objectId: verdict_partial
+  - from:
+      pageId: seeds
+      objectId: late_collapse
+    to:
+      pageId: stability
+      objectId: st_problem_late
+  - from:
+      pageId: conclusion
+      objectId: next_archive
+    to:
+      pageId: stability
+      objectId: st_archive
+  - from:
+      pageId: conclusion
+      objectId: next_weight
+    to:
+      pageId: stability
+      objectId: st_gp

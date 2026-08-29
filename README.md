@@ -16,6 +16,14 @@ custom solubility oracle.
 The full result table, plots, and custom-oracle experiment are in
 [the Japanese technical article](articles/01_pmo_benchmark_and_custom_oracle.md).
 
+## MolLIBRA-G reproduction and AqSolDB stability study
+
+- [MolLIBRA-G independent reproduction: 3 tasks × 5 seeds](official-pmo/articles/mol_libra_g_five_seed_reproduction_ja.md)
+- [Machine-readable five-seed summary](official-pmo/results/mol-libra-g-3tasks-5seeds/five_seed_summary.json)
+- [AqSolDB diversity and output-stability follow-up](articles/02_mollibra_aqsoldb_stability.md)
+- [Editable seven-page draw.io source](articles/diagrams/mollibra-aqsoldb/mollibra_aqsoldb_results.drawio)
+- [2026 benchmark selection audit](docs/benchmark-selection-2026.md)
+
 > Status: this is an initial, reduced-budget study. It is not yet a full
 > official PMO submission. The official-format 23-oracle experiment is the next
 > stage.
@@ -27,7 +35,10 @@ The full result table, plots, and custom-oracle experiment are in
 - `sub2-custom-oracle/`: AqSolDB solubility model, applicability-domain logic,
   tests, and initial GA experiment
 - `articles/`: detailed write-up
-- `official-pmo/`: upstream-compatible SP-GA adapter and resumable 23-task runner
+- `official-pmo/`: upstream-compatible adapters, MolLIBRA-G reproduction,
+  five-seed summaries, and resumable runners
+- `supplementary/aqsoldb-stability/`: machine-readable custom-oracle stability
+  summaries and the frozen evaluation plan
 - `docs/superpowers/plans/`: implementation plan and audit trail
 
 ## Reproduce the initial benchmark

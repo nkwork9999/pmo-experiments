@@ -1,0 +1,42 @@
+[project]
+name = "mollibra-g-reproduction"
+version = "0.1.0"
+requires-python = "==3.11.*"
+dependencies = [
+  "botorch>=0.16,<0.17",
+  "clip",
+  "ftfy>=6.3.1",
+  "gpytorch>=1.14,<1.15",
+  "loguru>=0.7,<0.8",
+  "mhnreact",
+  "nltk>=3.8,<4",
+  "numpy>=1.26,<2",
+  "pandas>=2.2,<3",
+  "psutil>=7,<8",
+  "PyTDC==1.1.15",
+  "pyyaml>=6,<7",
+  "rd-filters",
+  "rdkit==2023.9.6",
+  "scikit-fingerprints>=1.18,<1.19",
+  "scikit-learn==1.2.2",
+  "scipy>=1.12,<2",
+  "setuptools<81",
+  "swifter>=1.4.0",
+  "torch>=2.2,<3",
+  "torchvision>=0.17,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<9"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+clip = { git = "https://github.com/openai/CLIP.git" }
+mhnreact = { git = "https://github.com/ml-jku/mhn-react.git" }
+rd-filters = { git = "https://github.com/PatWalters/rd_filters.git" }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

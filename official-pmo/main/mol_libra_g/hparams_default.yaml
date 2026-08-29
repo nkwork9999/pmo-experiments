@@ -1,0 +1,14 @@
+budget: 1000
+n_init: 10
+n_elite: 30
+n_pairs: 10
+n_siblings: 5
+n_batch: 1
+n_cand: 300
+mutation_rate: 0.067
+fingerprint_size: 2048
+gp_maxiter: 50
+clamp_batch_size: 128
+cache_size: 5000
+checkpoint_every: 10
+progress_every: 10
